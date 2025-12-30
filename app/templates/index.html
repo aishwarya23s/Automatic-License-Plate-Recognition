@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ALPR Dashboard</title>
+</head>
+<body>
+    <h1>Automatic License Plate Recognision</h1>
+    <p>Flask app is now running.</p>
+</body>
+</html>
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-12 col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-header">Live Stream</div>
+      <div class="card-body text-center">
+        <img id="stream" src="/video_feed" class="img-fluid rounded" alt="Video stream">
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-header">How it works</div>
+      <div class="card-body small">
+        <ol class="mb-0">
+          <li>YOLO detects license plate.</li>
+          <li>Plate crop is preprocessed.</li>
+          <li>Tesseract reads text.</li>
+          <li>Plate, time, snapshot saved to DB.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

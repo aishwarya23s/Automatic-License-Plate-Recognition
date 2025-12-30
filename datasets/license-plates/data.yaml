@@ -1,0 +1,5 @@
+train: C:/Users/ADMIN/Desktop/ALPR/datasets/license-plates/train/images
+val: C:/Users/ADMIN/Desktop/ALPR/datasets/license-plates/val/images
+
+nc: 1
+names: ['license_plate']

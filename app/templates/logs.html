@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <span>Recent Detections</span>
+    <input id="search" class="form-control form-control-sm w-auto" placeholder="Search plate...">
+  </div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-sm align-middle" id="logTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Plate</th>
+            <th>Confidence</th>
+            <th>Snapshot</th>
+            <th>Time (UTC)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+async function loadLogs() {
+  const res = await fetch('/api/logs');
+  const data = await res.json();
+  const tbody = document.querySelector('#logTable tbody');
+  tbody.innerHTML = '';
+  for (const r of data) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${r.id}</td>
+      <td class="fw-bold">${r.plate}</td>
+      <td>${(r.confidence||0).toFixed(2)}</td>
+      <td><img src="C:/Users/ADMIN/Desktop/ALPR/static/captures/${r.image_path}" alt="snap" style="height:48px;border-radius:6px"></td>
+      <td>${r.created_at}</td>
+    `;
+    tbody.appendChild(tr);
+  }
+}
+
+const search = document.getElementById('search');
+search.addEventListener('input', () => {
+  const q = search.value.toUpperCase();
+  document.querySelectorAll('#logTable tbody tr').forEach(tr => {
+    const plate = tr.children[1].textContent.toUpperCase();
+    tr.style.display = plate.includes(q) ? '' : 'none';
+  });
+});
+
+loadLogs();
+setInterval(loadLogs, 4000);
+</script>
+{% endblock %}
