@@ -279,7 +279,7 @@ After installing the dependencies and activating the virtual environment, run th
 For example:
 
 ```bash
-python app.py
+ python -m app.app  
 ```
 
 If the project uses a different Flask entry file, run the corresponding application file inside the `app/` directory.
